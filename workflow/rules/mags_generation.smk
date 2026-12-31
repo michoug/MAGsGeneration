@@ -17,6 +17,10 @@ rule mags_generation:
             sample=ASSEMBLY,
         ),
         expand(
+            os.path.join(RESULTS_DIR, "Bins/intermediate/{sample}/Quickbin"),
+            sample=ASSEMBLY,
+        ),
+        expand(
             os.path.join(
                 RESULTS_DIR,
                 "Bins/intermediate/{sample}/Rosella/UMAP_projection_with_clusters_final.png",
@@ -234,6 +238,45 @@ rule metabat2:
         (
             date
             pixi r -e metabat metabat2 -i {input.contig} -a {input.cov} -o {output}/metabat -t {threads}
+            date
+        ) 2>{log.err} >{log.out}
+        """
+
+
+rule quickbin:
+    # maxsamples: the default (8) would merge unrelated samples
+    # BAMs have M-only CIGARs, so QuickBin's minid filter only sees indels
+    input:
+        contig=rules.filter_length.output.out,
+        bam=expand(
+            os.path.join(
+                RESULTS_DIR,
+                "intermediate/BamFiles/{{sample}}/{{sample}}_{sample_2}.bam",
+            ),
+            sample_2=SAMPLES,
+        ),
+        check=rules.check_bam_files_for_binning.output,
+    output:
+        directory(os.path.join(RESULTS_DIR, "Bins/intermediate/{sample}/Quickbin/")),
+    log:
+        out=os.path.join(RESULTS_DIR, "logs/quickbin/{sample}.out.log"),
+        err=os.path.join(RESULTS_DIR, "logs/quickbin/{sample}.err.log"),
+    threads: 20
+    resources:
+        runtime=60 * 8,
+        mem_mb=get_mem_mb,
+    params:
+        maxsamples=len(SAMPLES),
+        xmx=lambda wildcards, resources: int(resources.mem_mb * 0.85),
+    message:
+        "Running QuickBin to obtain bins"
+    shell:
+        """
+        (
+            date
+            rm -rf {output}
+            mkdir -p {output}
+            pixi r -e quickbin quickbin.sh -Xmx{params.xmx}m in={input.contig} out={output}/quickbin_%.fa maxsamples={params.maxsamples} threads={threads} {input.bam}
             date
         ) 2>{log.err} >{log.out}
         """

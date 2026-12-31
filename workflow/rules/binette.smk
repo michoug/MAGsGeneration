@@ -30,6 +30,7 @@ rule prepare_Binette:
         semibin=rules.semibin.output,
         metacat=rules.metacat_cluster.output.folder,
         metacat_done=rules.metacat_cluster.output.done,
+        quickbin=rules.quickbin.output,
     output:
         metabatout=os.path.join(
             RESULTS_DIR, "Bins/intermediate/{sample}/Binette_input/metabat_binette.tsv"
@@ -51,6 +52,10 @@ rule prepare_Binette:
         ),
         metacatout=os.path.join(
             RESULTS_DIR, "Bins/intermediate/{sample}/Binette_input/metacat_binette.tsv"
+        ),
+        quickbinout=os.path.join(
+            RESULTS_DIR,
+            "Bins/intermediate/{sample}/Binette_input/quickbin_binette.tsv",
         ),
     log:
         out=os.path.join(RESULTS_DIR, "logs/prepare_Binette/{sample}.out.log"),
@@ -82,6 +87,7 @@ rule prepare_Binette:
             bash {params.script} -e fasta -i {input.metacat} >{output.metacatout}
             perl -pe 's/_metacat\./_metacat_/g' {output.metacatout} >$(dirname {output.metabatout})/t4.txt
             mv $(dirname {output.metabatout})/t4.txt {output.metacatout}
+            bash {params.script} -e fa -i {input.quickbin} | perl -pe 's/\tquickbin_/\t{params.value}_quickbin_/' >{output.quickbinout}
             date
         ) 2>{log.err} >{log.out}
         """
@@ -96,6 +102,7 @@ rule binette_run:
         comebin=rules.prepare_Binette.output.comebinout,
         semibin=rules.prepare_Binette.output.semibinout,
         metacat=rules.prepare_Binette.output.metacatout,
+        quickbin=rules.prepare_Binette.output.quickbinout,
         cont=rules.filter_length.output.out,
         sel=os.path.join(RESULTS_DIR, "Bins/intermediate/selected_binners.txt"),
     output:
@@ -131,6 +138,7 @@ rule binette_run:
                 [comebin]={input.comebin}
                 [semibin]={input.semibin}
                 [metacat]={input.metacat}
+                [quickbin]={input.quickbin}
             )
             mapfile -t B <{input.sel}
             if [[ ${{#B[@]}} -eq 0 ]]; then

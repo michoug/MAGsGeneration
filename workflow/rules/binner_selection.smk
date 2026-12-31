@@ -1,4 +1,4 @@
-# Score the 7 binners from mags_generation.smk with CheckM2 and keep only
+# Score the 8 binners from mags_generation.smk with CheckM2 and keep only
 # the best `binners.selection.n` (default 3) to feed Binette.
 #
 # BINNER_C2B mirrors the outputs of `prepare_Binette` in Binette.smk as

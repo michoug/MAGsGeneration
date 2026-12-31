@@ -55,7 +55,7 @@ rule gtdbtk:
         (
             date
             export GTDBTK_DATA_PATH={params.db}
-            pixi r -e gtdbtk gtdbtk classify_wf --cpus {threads} -x fa --genome_dir {input} --out_dir {output}
+            pixi r -e gtdbtk gtdbtk classify_wf --gplace_max_memory {resources.mem_mb}M --cpus {threads} -x fa --genome_dir {input} --out_dir {output}
             date
         ) &> >(tee {log})
         """
