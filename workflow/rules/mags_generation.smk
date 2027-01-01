@@ -263,7 +263,7 @@ rule quickbin:
         err=os.path.join(RESULTS_DIR, "logs/quickbin/{sample}.err.log"),
     threads: 20
     resources:
-        runtime=60 * 8,
+        runtime=60 * 2,
         mem_mb=get_mem_mb,
     params:
         maxsamples=len(SAMPLES),
@@ -283,42 +283,27 @@ rule quickbin:
 
 
 rule clean_coverage:
+    # Mean depths from the metabat2 table, without the variance columns:
+    # jgi --noIntraDepthVariance (2.18) wrongly sets many depths to 0
     input:
-        bam=expand(
-            os.path.join(
-                RESULTS_DIR,
-                "intermediate/BamFiles/{{sample}}/{{sample}}_{sample_2}.bam",
-            ),
-            sample_2=SAMPLES,
-        ),
-        check=rules.check_bam_files_for_binning.output,
+        rules.metabat2_mapping.output,
     output:
-        temp=temp(
-            os.path.join(
-                RESULTS_DIR,
-                "Bins/intermediate/{sample}/{sample}_clean_coverage_temp.txt",
-            )
-        ),
         final=os.path.join(
             RESULTS_DIR, "Bins/intermediate/{sample}/{sample}_clean_coverage_cov.txt"
         ),
     log:
         out=os.path.join(RESULTS_DIR, "logs/clean_coverage_mapping/{sample}.out.log"),
         err=os.path.join(RESULTS_DIR, "logs/clean_coverage_mapping/{sample}.err.log"),
-    threads: 14
-    resources:
-        runtime=60,
-        mem_mb=get_mem_mb,
+    localrule: True
     params:
         length=1500,
     message:
         "Get clean coverage"
     shell:
-        """
+        r"""
         (
             date
-            pixi r -e metabat jgi_summarize_bam_contig_depths --noIntraDepthVariance --outputDepth {output.temp} {input.bam}
-            cat {output.temp} | awk '{{if ($2>{params.length}) print $0 }}' | cut -f -1,4- >{output.final}
+            awk -F'\t' -v len={params.length} 'NR == 1 || $2 > len {{printf "%s", $1; for (i = 4; i <= NF; i += 2) printf "\t%s", $i; print ""}}' {input} >{output.final}
             date
         ) 2>{log.err} >{log.out}
         """

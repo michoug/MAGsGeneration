@@ -38,7 +38,7 @@ rule gunc_run:
         err=os.path.join(RESULTS_DIR, "logs/gunc/{sample}.err.log"),
     threads: 10
     resources:
-        runtime=60 * 4,
+        runtime=60 * 12,
         mem_mb=get_mem_mb,
     params:
         ext=".fa",
