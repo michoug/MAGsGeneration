@@ -96,6 +96,7 @@ class TestPixiTomlStructure:
             "trimgalore",
             "busco",
             "rosella",
+            "quickbin",
         ]
         for env in expected_envs:
             assert (

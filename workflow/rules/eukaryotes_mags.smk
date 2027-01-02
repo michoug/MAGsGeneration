@@ -27,6 +27,7 @@ rule get_all_mags:
         concoct=rules.concoct.output,
         semibin=rules.semibin.output,
         vamb=rules.taxvamb.output,
+        quickbin=rules.quickbin.output,
     output:
         dir=temp(
             directory(
@@ -66,6 +67,10 @@ rule get_all_mags:
         perl -pe 's/,(\\d+)/,concoct_$1/g' {input.concoct} >{output.concoct}
         pixi r -e concoct extract_fasta_bins.py {input.contigs} {output.concoct} --output_path {output.dir}
         for file in "$(dirname {input.semibin})"/output_bins/*.fa.gz; do
+            [ -e "$file" ] || continue
+            cp "$file" {output.dir}
+        done
+        for file in {input.quickbin}/*.fa; do
             [ -e "$file" ] || continue
             cp "$file" {output.dir}
         done

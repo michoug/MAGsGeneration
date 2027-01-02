@@ -1,9 +1,12 @@
 """Tests verifying the Snakemake workflow files exist and pass snakefmt formatting."""
 
 import os
+import re
 import subprocess
 import pytest
 import glob
+
+import yaml
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOW_DIR = os.path.join(REPO_ROOT, "workflow")
@@ -189,3 +192,14 @@ class TestWorkflowIntegration:
         """Test that a reasonable number of rules are defined."""
         smk_files = get_smk_files()
         assert len(smk_files) > 5, "Too few .smk rule files found"
+
+    def test_binette_covers_every_catalogue_binner(self):
+        """Each binner in the config catalogue needs a table and a C2B entry."""
+        with open(os.path.join(REPO_ROOT, "config", "config.yaml")) as f:
+            catalogue = set(yaml.safe_load(f)["binners"]["catalogue"])
+        with open(os.path.join(RULES_DIR, "binette.smk")) as f:
+            content = f.read()
+        tables = set(re.findall(r"Binette_input/(\w+)_binette\.tsv", content))
+        c2b = set(re.findall(r"^\s*\[(\w+)\]=\{input\.\w+\}", content, re.M))
+        assert tables == catalogue
+        assert c2b == catalogue

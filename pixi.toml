@@ -80,7 +80,7 @@ channels = ["conda-forge", "bioconda"]
 [feature.coverm.dependencies]
 coverm = ">=0.7.0,<1"
 samtools = "1.*"
-strobealign = ">=0.19,<0.20"
+strobealign = ">=0.20,<0.21"
 
 #[feature.dastool]
 #channels = ["conda-forge", "bioconda"]
@@ -118,8 +118,8 @@ fastp = "1.*"
 channels = ["conda-forge", "bioconda"]
 
 [feature.galah.dependencies]
-python = ">=3.10,<3.12"
-galah = ">=0.6.0,<1"
+python = "3.12.*"
+galah = ">=0.8,<1"
 
 [feature.gunc]
 channels = ["conda-forge", "bioconda"]
@@ -131,7 +131,7 @@ gunc = ">=1.1.1,<2"
 channels = ["conda-forge", "bioconda"]
 
 [feature.gtdbtk.dependencies]
-gtdbtk = ">=2.7,<3"
+gtdbtk = ">=2.9,<3"
 
 [feature.megahit]
 channels = ["conda-forge", "bioconda"]
@@ -195,6 +195,12 @@ channels = ["conda-forge", "bioconda"]
 [feature.multiqc.dependencies]
 multiqc = ">=1.35,<2"
 
+[feature.quickbin]
+channels = ["conda-forge", "bioconda"]
+
+[feature.quickbin.dependencies]
+bbmap = ">=40.05,<41"
+
 [feature.rosella]
 channels = ["conda-forge", "numba", "bioconda"]
 
@@ -217,7 +223,7 @@ r-ggrepel = "*"
 channels = ["conda-forge", "bioconda"]
 
 [feature.semibin.dependencies]
-semibin = ">=2.3,<2.5"
+semibin = ">=2.6.2,<2.7"
 
 [feature.seqkit]
 channels = ["conda-forge", "bioconda"]
@@ -231,7 +237,7 @@ channels = ["conda-forge", "bioconda"]
 [feature.singlem.dependencies]
 singlem = ">=0.21,<1"
 expressbetadiversity = "1.0.10.*"
-diamond = "2.2.1.*"
+diamond = "2.2.8.*"
 
 [feature.syntracker]
 channels = ["conda-forge", "bioconda"]
@@ -266,7 +272,7 @@ vamb = ">=5.0.4"
 channels = ["conda-forge", "bioconda"]
 
 [feature.trimgalore.dependencies]
-trim-galore = ">=2.2,<2.5"
+trim-galore = ">=2.7,<2.8"
 
 [feature.report]
 channels = ["conda-forge", "bioconda"]
@@ -301,7 +307,7 @@ remag = ">=0.4.0,<1.0.0"
 channels = ["conda-forge", "bioconda"]
 
 [feature.mmseqs.dependencies]
-mmseqs2 = "18.*"
+mmseqs2 = "20.*"
 
 [environments]
 annotations = { features = ["annotations"], no-default-feature = true }
@@ -326,6 +332,7 @@ mgthermometer = { features = ["mgthermometer"], no-default-feature = true }
 microtrait = { features = ["microtrait"], no-default-feature = true }
 mmseqs = { features = ["mmseqs"], no-default-feature = true }
 multiqc = { features = ["multiqc"], no-default-feature = true }
+quickbin = { features = ["quickbin"], no-default-feature = true }
 rosella = { features = ["rosella"], no-default-feature = true }
 r = { features = ["r"], no-default-feature = true }
 report     = { features = ["report"],     no-default-feature = true }
