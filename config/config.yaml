@@ -98,7 +98,7 @@ refine:
   max_contamination: 10
 
 eggnog:
-  db: "/work/river/Databases/eggnog-mapper-2.1.12/"  ###USER INPUT REQUIRED###
+  db: "/work/river/Databases/eggnog-mapper-3/"  ###USER INPUT REQUIRED###
 
 ################
 # Binner selection

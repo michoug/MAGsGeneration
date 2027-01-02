@@ -646,11 +646,12 @@ if (file_exists_msg(egg_path)) {
   egg <- read_tsv(egg_path, comment = "#", show_col_types = FALSE,
                   col_names = c(
                     "query", "seed_ortholog", "evalue", "score",
-                    "eggNOG_OGs", "max_annot_lvl", "COG_category",
-                    "Description", "Preferred_name", "GOs",
+                    "eggNOG_OGs", "tax_ceiling", "farthest_donor_lineage",
+                    "COG_category", "Preferred_name", "GOs",
                     "EC", "KEGG_ko", "KEGG_Pathway", "KEGG_Module",
                     "KEGG_Reaction", "KEGG_rclass", "BRITE",
-                    "KEGG_TC", "CAZy", "BiGG_Reaction", "PFAMs"
+                    "KEGG_TC", "CAZy", "BiGG_Reaction", "PFAMs",
+                    "annotation_confidence"
                   ))
 
   cat(paste0("**Total annotated proteins:** ", nrow(egg), "\n\n"))
@@ -703,7 +704,7 @@ tools_tbl <- tribble(
   "GTDBTk",           "2.9",       "Taxonomic classification (GTDB)",                  "https://doi.org/10.1093/bioinformatics/btac672",
   "CoverM",           "0.7.0",     "Read-to-genome coverage calculation",              "https://github.com/wwood/CoverM",
   "pyrodigal",        "3.5",       "Gene prediction (Prodigal wrapper)",               "https://doi.org/10.21105/joss.04296",
-  "EggNOG-mapper",    "2.1.9",     "Functional annotation (COG, KEGG, GO)",            "https://doi.org/10.1093/molbev/msab293",
+  "EggNOG-mapper",    "3.0",       "Functional annotation (COG, KEGG, GO)",            "https://doi.org/10.1093/molbev/msab293",
   "DeepMicroClass",   "1.0.6",     "Contig-level prokaryote/eukaryote classification", "https://doi.org/10.1093/bioinformatics/btad519",
   "BUSCO",            "6",         "Eukaryotic MAG completeness (marker genes)",       "https://doi.org/10.1093/molbev/msab199",
   "SynTracker",       "—",         "Synteny-based strain tracking across samples",     "https://doi.org/10.1101/2022.10.06.511217",

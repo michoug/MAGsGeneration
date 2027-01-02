@@ -122,7 +122,7 @@ rule emapper_final:
         """
         (
             date
-            pixi r -e eggnog emapper.py --data_dir {params.db} --annotate_hits_table {input} --no_file_comments -o $(echo {output} | sed 's/.emapper.annotations//g') --cpu {threads} --dbmem
+            pixi r -e eggnog emapper.py --data_dir {params.db} --annotate_hits_table {input} --no_file_comments -o $(echo {output} | sed 's/.emapper.annotations//g') --cpu {threads}
             date
         ) 2>{log.err} >{log.out}
         """
