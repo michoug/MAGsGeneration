@@ -130,6 +130,8 @@ if SELECTION_ENABLED:
         output:
             os.path.join(RESULTS_DIR, "Bins/intermediate/binner_ranking.tsv"),
         localrule: True
+        params:
+            tiers=SELECTION_CFG["tiers"],
         message:
             "Scoring binners on CheckM2 MQ/NC/NC-strict counts across all samples"
         run:
@@ -138,12 +140,11 @@ if SELECTION_ENABLED:
             sys.path.insert(0, os.path.join(WORK_DIR, "scripts"))
             from rank_binners import load_counts
 
-            counts_df = load_counts(
-                list(input.reports), tiers=SELECTION_CFG["tiers"]
-            )
+            counts_df = load_counts(list(input.reports), tiers=params.tiers)
             counts_df.to_csv(output[0], sep="\t", index=False)
 
     rule select_binners:
+        # Settings are params so that changing them in the config triggers a rerun
         input:
             ranking=rules.rank_binners.output[0],
         output:
@@ -152,6 +153,11 @@ if SELECTION_ENABLED:
                 RESULTS_DIR, "Bins/intermediate/binner_selection_report.tsv"
             ),
         localrule: True
+        params:
+            n=SELECTION_CFG["n"],
+            one_per_family=SELECTION_CFG["one_per_family"],
+            tier_names=list(SELECTION_CFG["tiers"]),
+            catalogue={b: {"family": c["family"]} for b, c in BINNER_CATALOGUE.items()},
         message:
             "Selecting the top binners for DAS Tool"
         run:
@@ -164,10 +170,10 @@ if SELECTION_ENABLED:
             counts_df = pd.read_csv(input.ranking, sep="\t")
             result = select(
                 counts_df,
-                BINNER_CATALOGUE,
-                n=SELECTION_CFG["n"],
-                one_per_family=SELECTION_CFG["one_per_family"],
-                tier_names=tuple(SELECTION_CFG["tiers"].keys()),
+                params.catalogue,
+                n=params.n,
+                one_per_family=params.one_per_family,
+                tier_names=tuple(params.tier_names),
             )
             result["report"].to_csv(output.report, sep="\t", index=False)
             with open(output.selected, "w") as fh:

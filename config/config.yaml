@@ -103,7 +103,7 @@ eggnog:
 ################
 # Binner selection
 # After the 8 binners run, score each one with CheckM2 and keep only the
-# best `n` (default 3, at most one per technology family) to feed Binette.
+# best `n` (one per technology family first, then the next best overall) to feed Binette.
 # Families follow Han, Wang & Zhu, Nat Commun 16:2865 (2025),
 # https://doi.org/10.1038/s41467-025-57957-6
 binners:
@@ -118,7 +118,7 @@ binners:
     taxvamb:  { family: "deep_representation", label: "VAE + taxonomy-guided (VAEVAE)" }
   selection:
     enabled: true          # false -> Binette gets all eight binners, no scoring run
-    n: 3
+    n: 4
     one_per_family: true   # at most one binner per family, then top-n by score
     min_bin_size: 200000   # bp; applied identically to every binner before scoring
     tiers:                 # CheckM2-only approximation of the MQ / NC / HQ tiers in the paper above
